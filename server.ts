@@ -4,13 +4,19 @@ import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 
 dotenv.config();
-console.log("API Key:", process.env.GEMINI_API_KEY);
-console.log("APP_URL:", process.env.APP_URL);
+
 const PORT = 3000;
 
 async function startServer() {
-  const app = express();
-  app.use(express.json());
+ const app = express();
+
+ app.use(cors({
+   origin: "*",
+   methods: ["GET", "POST", "OPTIONS"],
+   allowedHeaders: ["Content-Type", "Authorization"]
+ }));
+
+ app.use(express.json());
 
   let aiClient: GoogleGenAI | null = null;
 
@@ -34,7 +40,7 @@ async function startServer() {
   }
 
   // API endpoint for chatbot communication
-  app.post("/api/chat", async (req, res) => {
+  app.post("F/api/chat", async (req, res) => {
     try {
       const { messages, systemInstruction } = req.body;
 

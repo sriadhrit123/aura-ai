@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import cors from "cors";
 import {
   Sparkles,
   Code,
@@ -107,7 +108,7 @@ export default function App() {
     setIsLoading(true);
 
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch("https://aura-ai-backend-xas0.onrender.com/api/chat", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
