@@ -41,7 +41,7 @@ async function startServer() {
   }
 
   // API endpoint for chatbot communication
-  app.post("F/api/chat", async (req, res) => {
+  app.post("/api/chat", async (req, res) => {
     try {
       const { messages, systemInstruction } = req.body;
 
