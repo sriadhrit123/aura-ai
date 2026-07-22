@@ -1,0 +1,6 @@
+{
+  "name": "Aura AI Chatbot",
+  "description": "An elegant, multi-persona AI chatbot interface powered by Google's Gemini 3.5 model with secure backend routing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
